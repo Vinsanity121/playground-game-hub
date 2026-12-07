@@ -6,12 +6,27 @@
     <meta name="theme-color" content="#11131d" />
     <meta name="description" content="Choose a game and play it in Playground." />
     <title>Playground — Choose a game</title>
+    <script src="access.js?v=1" defer></script>
     <link rel="stylesheet" href="styles.css?v=26" />
     <script src="games.js?v=32" defer></script>
     <script src="crossy-road.js?v=4" defer></script>
   </head>
   <body>
-    <div id="site-content">
+    <section class="unlock-screen" id="unlock-screen" aria-labelledby="unlock-title">
+      <div class="unlock-card">
+        <div class="unlock-brand" aria-hidden="true">P</div>
+        <h1 id="unlock-title">Enter access code</h1>
+        <form id="unlock-form" autocomplete="off">
+          <label for="unlock-code">4-digit code</label>
+          <div class="unlock-controls">
+            <input id="unlock-code" type="text" inputmode="numeric" maxlength="4" placeholder="****" aria-describedby="unlock-error" autocomplete="off" autocapitalize="off" spellcheck="false" />
+            <button type="submit">Unlock</button>
+          </div>
+          <p class="unlock-error" id="unlock-error" role="alert" hidden>Incorrect code. Try again.</p>
+        </form>
+      </div>
+    </section>
+    <div id="site-content" hidden>
     <header class="topbar">
       <a class="brand" href="./" data-home-link aria-label="Playground home"><span>P</span> playground</a>
       <nav class="game-tabs" role="tablist" aria-label="Pages and games">
